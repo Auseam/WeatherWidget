@@ -1,0 +1,166 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/settings_screen"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="24dp"
+        android:paddingEnd="24dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:accessibilityHeading="true"
+            android:text="@string/app_name"
+            android:textSize="30sp"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="?android:attr/textColorPrimary" />
+
+        <FrameLayout
+            android:id="@+id/preview"
+            android:layout_width="match_parent"
+            android:layout_height="62dp"
+            android:layout_marginTop="16dp" />
+
+        <TextView
+            android:id="@+id/forecast_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:accessibilityLiveRegion="polite"
+            android:textColor="?android:attr/textColorSecondary"
+            android:textSize="13sp"
+            android:visibility="gone" />
+
+        <TextView
+            style="@style/WeatherSection"
+            android:labelFor="@id/forecast_source_mode"
+            android:text="@string/source_label" />
+
+        <RadioGroup
+            android:id="@+id/forecast_source_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <RadioButton
+                android:id="@+id/use_cma"
+                style="@style/WeatherRadio"
+                android:text="@string/cma_source_name" />
+            <RadioButton
+                android:id="@+id/follow_xiaomi"
+                style="@style/WeatherRadio"
+                android:text="@string/source_follow_xiaomi" />
+            <RadioButton
+                android:id="@+id/use_online"
+                style="@style/WeatherRadio"
+                android:text="@string/source_online_city" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/selected_city"
+            style="@style/WeatherSection"
+            android:layout_marginTop="16dp"
+            android:text="@string/city" />
+
+        <Switch
+            android:id="@+id/auto_location"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="@string/auto_location" />
+        <Button
+            android:id="@+id/select_city"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/choose_city" />
+
+        <TextView
+            android:id="@+id/metric_label"
+            style="@style/WeatherSection"
+            android:labelFor="@id/metric"
+            android:text="@string/widget_metric" />
+
+        <RadioGroup
+            android:id="@+id/metric"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <RadioButton
+                android:id="@+id/temperature"
+                style="@style/WeatherRadio"
+                android:text="@string/metric_temperature" />
+            <RadioButton
+                android:id="@+id/rain"
+                style="@style/WeatherRadio"
+                android:text="@string/metric_rain" />
+        </RadioGroup>
+
+        <TextView
+            android:id="@+id/opacity_label"
+            style="@style/WeatherSection"
+            android:labelFor="@id/opacity"
+            android:text="@string/background_opacity" />
+
+        <SeekBar
+            android:id="@+id/opacity"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:max="100" />
+
+        <TextView
+            android:id="@+id/tap_label"
+            style="@style/WeatherSection"
+            android:labelFor="@id/tap_action"
+            android:text="@string/widget_tap" />
+
+        <RadioGroup
+            android:id="@+id/tap_action"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <RadioButton
+                android:id="@+id/open_xiaomi"
+                style="@style/WeatherRadio"
+                android:text="@string/shortcut_xiaomi" />
+            <RadioButton
+                android:id="@+id/open_forecast"
+                style="@style/WeatherRadio"
+                android:text="@string/shortcut_forecast" />
+        </RadioGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+            <Button
+                android:id="@+id/refresh"
+                style="?android:attr/borderlessButtonStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/refresh" />
+            <Button
+                android:id="@+id/pin"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="2"
+                android:text="@string/pin" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/source"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/forecast_source"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>
