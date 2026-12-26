@@ -1,12 +1,45 @@
 # 四日天气 · WeatherWidget
 
-Android 桌面 4×1 小组件，按预报城市的日期排出今天和接下来三天。支持手动选城、自动刷新、高低温显示与背景透明度调整。使用 Open-Meteo 时还可查看降水概率。缺少预报时保留提示，避免把后一天当成今天。
+[English](README.en.md) · Android 10+ · 简体中文界面
 
-## 开始使用
+一排四天的天气预报。可切换高低温与降水概率，手选城市不需要定位。
 
-1. 使用 JDK 17 或 21 和 Android SDK 34，在仓库根目录执行下方命令。首次构建需要联网下载依赖。
-2. 安装 `weather/build/outputs/apk/debug/weather-debug.apk`，打开「四日天气」并选择城市。
-3. 长按桌面进入小组件列表，添加「四日天气 4×1」。默认优先尝试兼容设备上的小米天气，可设置备用城市。
+**[下载 v1.3.0 APK](https://github.com/Auseam/WeatherWidget/releases/download/v1.3.0/WeatherWidget-v1.3.0.apk)** · [版本说明](https://github.com/Auseam/WeatherWidget/releases/tag/v1.3.0) · [校验文件](https://github.com/Auseam/WeatherWidget/releases/download/v1.3.0/SHA256SUMS.txt)
+
+<p>
+  <img src="docs/screenshots/forecast.png" alt="预览四天高低温" width="288">
+  <img src="docs/screenshots/home.png" alt="桌面降水概率，日程和预报均为模拟数据" width="288">
+</p>
+
+预览四天高低温 · 桌面降水概率，日程和预报均为模拟数据
+
+## 安装与首次使用
+
+用手机打开上方 APK 链接，下载后点开文件安装。如果 Android 提示，请仅为本次使用的下载应用授权，安装完成后可关闭该权限。确认文件名是 `WeatherWidget-v1.3.0.apk`。
+
+打开「四日天气」，选择 Open-Meteo 并手动选城。确认出现预报后，长按桌面空白处添加「四日天气 4×1」。
+
+<details>
+<summary>核验下载文件和签名证书</summary>
+
+本项目使用独立发布签名。若同包名的本地构建签名不同，请先保留原有数据，避免直接卸载。
+
+- APK SHA-256  `e07cb07a26fdc37ca51df86a230b30129e5b8d04a6ffd77950fdd5cf1362cc3f`
+- 签名证书 SHA-256  `c73af9864de44979bcf023e85e4023e352348d16b864789ba4c05fa4f2fdf0e4`
+
+~~~powershell
+Get-FileHash -Algorithm SHA256 .\WeatherWidget-v1.3.0.apk
+~~~
+
+</details>
+
+## 选择预报来源
+
+默认优先尝试兼容设备上的小米天气，也可选择备用城市。在不支持小米天气的设备上可手动切换到 Open-Meteo 或中国气象局预报。可以调整背景透明度，省电设置可能导致刷新延迟。
+
+## 从源码构建
+
+准备 JDK 17 或 21 和 Android SDK 34，首次构建需要联网下载依赖。
 
 ~~~sh
 ./gradlew :weather:testDebugUnitTest :weather:assembleDebug
